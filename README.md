@@ -1,29 +1,14 @@
-# README #
+# Sudoku in Java
 
-This README would normally document whatever steps are necessary to get your application up and running.
+© Created by: Christos Kormaris, Athens, January 2024
 
-### What is this repository for? ###
+Programming Language: Java
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+Download `.jar` executable:
+- https://drive.google.com/file/d/1ng1pRAm5WLqKswYN2pFbeZA6eItBuJPn
 
-### How do I get set up? ###
+An GUI implementation of the classic Sudoku game, using Java Swing.
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+## Screenshot
 
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+![screenshot](screenshots/1.png)

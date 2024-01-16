@@ -48,3 +48,10 @@ Thumbs.db
 *.mov
 *.wmv
 
+######################
+# Added by User
+######################
+build/
+.gradle/
+*.zip
+output/

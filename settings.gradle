@@ -1,0 +1,6 @@
+rootProject.name = 'MySudoku'
+
+include 'api'
+include 'console'
+include 'gui'
+
