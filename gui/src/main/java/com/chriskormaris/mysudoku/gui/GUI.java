@@ -15,7 +15,6 @@ import com.chriskormaris.mysudoku.gui.util.SoundUtils;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.UIManager.LookAndFeelInfo;
-import javax.swing.border.EtchedBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.plaf.metal.MetalButtonUI;
 import java.awt.*;
@@ -23,6 +22,8 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.Set;
+
+import static com.chriskormaris.mysudoku.api.Constants.NUM_ROWS_AND_COLUMNS;
 
 
 public class GUI extends JFrame {
@@ -74,7 +75,7 @@ public class GUI extends JFrame {
 
 	public GUI(String title) {
 		super(title);
-		
+
 		screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		height = (int) screenSize.getHeight() - 40;
 		width = height + 40;
@@ -87,9 +88,9 @@ public class GUI extends JFrame {
 		northTools = new JToolBar();
 		southTools = new JToolBar();
 
-		sudokuSolution = new int[9][9];
-		sudokuPuzzle = new int[9][9];
-		sudokuMatrix = new int[9][9];
+		sudokuSolution = new int[NUM_ROWS_AND_COLUMNS][NUM_ROWS_AND_COLUMNS];
+		sudokuPuzzle = new int[NUM_ROWS_AND_COLUMNS][NUM_ROWS_AND_COLUMNS];
+		sudokuMatrix = new int[NUM_ROWS_AND_COLUMNS][NUM_ROWS_AND_COLUMNS];
 
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
@@ -203,8 +204,8 @@ public class GUI extends JFrame {
 		aboutItem.addActionListener(e -> {
 			JLabel label = new JLabel(
 					"<html>A traditional Sudoku game.<br>"
-					+ "&copy; Created by: Christos Kormaris, Athens 2024<br>"
-					+ "Version " + GuiConstants.VERSION + "</html>"
+							+ "&copy; Created by: Christos Kormaris, Athens 2024<br>"
+							+ "Version " + GuiConstants.VERSION + "</html>"
 			);
 
 			try {
@@ -348,7 +349,7 @@ public class GUI extends JFrame {
 		if (sudokuPanel != null) {
 			guiPanel.remove(sudokuPanel);
 		}
-		sudokuPanel = new JPanel(new GridLayout(9, 9));
+		sudokuPanel = new JPanel(new GridLayout(NUM_ROWS_AND_COLUMNS, NUM_ROWS_AND_COLUMNS));
 		sudokuPanel.setBorder(new LineBorder(Color.BLACK));
 		sudokuPanel.setPreferredSize(new Dimension(width, height - 100));
 		guiPanel.add(sudokuPanel, BorderLayout.CENTER);
@@ -356,12 +357,12 @@ public class GUI extends JFrame {
 
 
 	public void initializeSudokuButtons() {
-		sudokuButtons = new JButton[9][9];
+		sudokuButtons = new JButton[NUM_ROWS_AND_COLUMNS][NUM_ROWS_AND_COLUMNS];
 
 		// Create the Minesweeper board square buttons.
 		Insets buttonMargin = new Insets(0, 0, 0, 0);
-		for (int i = 0; i < 9; i++) {
-			for (int j = 0; j < 9; j++) {
+		for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
+			for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
 				JButton button = new JButton();
 				button.setMargin(buttonMargin);
 
@@ -420,8 +421,8 @@ public class GUI extends JFrame {
 
 		buttonsEnabled = true;
 
-		for (int i = 0; i < 9; i++) {
-			for (int j = 0; j < 9; j++) {
+		for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
+			for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
 				sudokuPanel.add(sudokuButtons[i][j]);
 			}
 		}
@@ -545,8 +546,8 @@ public class GUI extends JFrame {
 	}
 
 	public void redrawSquares() {
-		for (int i = 0; i < 9; i++) {
-			for (int j = 0; j < 9; j++) {
+		for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
+			for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
 				JButton button = sudokuButtons[i][j];
 
 				int number = sudokuMatrix[i][j];
@@ -568,7 +569,7 @@ public class GUI extends JFrame {
 							String numberImagePath = getNumberImagePath(number, "red");
 							drawImageOnButton(button, numberImagePath);
 						} else {
-							if (puzzleNumbersToAvoid.size() == 8) {
+							if (puzzleNumbersToAvoid.size() == NUM_ROWS_AND_COLUMNS - 1) {
 								String numberImagePath = getNumberImagePath(number, "green");
 								drawImageOnButton(button, numberImagePath);
 								if (button.getActionListeners().length == 1) {

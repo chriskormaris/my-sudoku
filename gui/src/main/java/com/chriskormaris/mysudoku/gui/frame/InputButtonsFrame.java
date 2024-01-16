@@ -15,6 +15,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
+import static com.chriskormaris.mysudoku.api.Constants.NUM_ROWS_AND_COLUMNS;
 
 @Getter
 public class InputButtonsFrame extends JFrame {
@@ -46,7 +47,7 @@ public class InputButtonsFrame extends JFrame {
 			if (!gui.isGameOver) {
 				String keyText = KeyEvent.getKeyText(e.getKeyCode());
 
-				for (int i = 1; i <= 9; i++) {
+				for (int i = 1; i <= NUM_ROWS_AND_COLUMNS; i++) {
 					if (keyText.equals(String.valueOf(i))) {
 						changeNumber(row, column, i);
 
@@ -168,7 +169,7 @@ public class InputButtonsFrame extends JFrame {
 			}
 
 			int row = rowCol.getRow();
-			int column =  rowCol.getColumn();
+			int column = rowCol.getColumn();
 
 			int number = getNumber(event, row, column);
 

@@ -42,16 +42,16 @@ public class Utilities {
 		return copy;
 	}
 
-	public static RowCol getRowColByIndex(int index, int numRowsAndCols) {
-		int row = index / numRowsAndCols;
-		int column = index % numRowsAndCols;
+	public static RowCol getRowColByIndex(int index, int numRowsAndColumns) {
+		int row = index / numRowsAndColumns;
+		int column = index % numRowsAndColumns;
 		return new RowCol(row, column);
 	}
 
-	public static int getIndexByRowCol(RowCol rowCol, int numRowsAndCols) {
+	public static int getIndexByRowCol(RowCol rowCol, int numRowsAndColumns) {
 		int row = rowCol.getRow();
 		int column = rowCol.getColumn();
-		return row * numRowsAndCols + column;
+		return row * numRowsAndColumns + column;
 	}
 
 }

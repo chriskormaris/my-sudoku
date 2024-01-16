@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public class Constants {
 
+	public static final int NUM_ROWS_AND_COLUMNS = 9;
+
 	public static final RowCol BLOCK_CENTER_1 = new RowCol(1, 1);
 	public static final RowCol BLOCK_CENTER_2 = new RowCol(4, 1);
 	public static final RowCol BLOCK_CENTER_3 = new RowCol(7, 1);
