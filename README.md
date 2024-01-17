@@ -7,7 +7,7 @@ Programming Language: Java
 Download `.jar` executable:
 - https://drive.google.com/file/d/1ng1pRAm5WLqKswYN2pFbeZA6eItBuJPn
 
-An GUI implementation of the classic Sudoku game, using Java Swing.
+A GUI implementation of the classic Sudoku game, using Java Swing.
 
 ## Screenshot
 
