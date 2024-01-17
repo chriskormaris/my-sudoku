@@ -499,12 +499,12 @@ public class GUI extends JFrame {
 	public void clickSquare(int row, int column) {
 		RowCol rowCol = new RowCol(row, column);
 		if (sudokuPuzzle[row][column] == 0) {
-			InputButtonsFrame inputButtonsFrame = new InputButtonsFrame(this, rowCol);
-			inputButtonsFrame.setVisible(true);
-
 			if (gameParameters.isEnableSounds()) {
 				SoundUtils.playSound("click.wav");
 			}
+
+			InputButtonsFrame inputButtonsFrame = new InputButtonsFrame(this, rowCol);
+			inputButtonsFrame.setVisible(true);
 		}
 	}
 
