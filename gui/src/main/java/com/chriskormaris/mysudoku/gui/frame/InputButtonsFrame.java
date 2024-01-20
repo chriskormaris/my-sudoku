@@ -180,6 +180,32 @@ public class InputButtonsFrame extends JFrame {
 			}
 		}  // action performed.
 
+		private int getNumber(ActionEvent event, int row, int column) {
+			int number = gui.sudokuMatrix[row][column];
+			if (event.getSource() == button1) {
+				number = 1;
+			} else if (event.getSource() == button2) {
+				number = 2;
+			} else if (event.getSource() == button3) {
+				number = 3;
+			} else if (event.getSource() == button4) {
+				number = 4;
+			} else if (event.getSource() == button5) {
+				number = 5;
+			} else if (event.getSource() == button6) {
+				number = 6;
+			} else if (event.getSource() == button7) {
+				number = 7;
+			} else if (event.getSource() == button8) {
+				number = 8;
+			} else if (event.getSource() == button9) {
+				number = 9;
+			} else if (event.getSource() == deleteButton) {
+				number = 0;
+			}
+			return number;
+		}
+
 	}  // inner class.
 
 	private void changeNumber(int row, int column, int number) {
@@ -190,32 +216,6 @@ public class InputButtonsFrame extends JFrame {
 		System.out.println(SudokuUtils.getSudokuMatrixAsString(gui.sudokuMatrix));
 
 		dispose();
-	}
-
-	private int getNumber(ActionEvent event, int row, int column) {
-		int number = gui.sudokuMatrix[row][column];
-		if (event.getSource() == button1) {
-			number = 1;
-		} else if (event.getSource() == button2) {
-			number = 2;
-		} else if (event.getSource() == button3) {
-			number = 3;
-		} else if (event.getSource() == button4) {
-			number = 4;
-		} else if (event.getSource() == button5) {
-			number = 5;
-		} else if (event.getSource() == button6) {
-			number = 6;
-		} else if (event.getSource() == button7) {
-			number = 7;
-		} else if (event.getSource() == button8) {
-			number = 8;
-		} else if (event.getSource() == button9) {
-			number = 9;
-		} else if (event.getSource() == deleteButton) {
-			number = 0;
-		}
-		return number;
 	}
 
 }  // class end.
