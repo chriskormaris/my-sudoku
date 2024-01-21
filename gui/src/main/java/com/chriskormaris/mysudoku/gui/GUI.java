@@ -66,9 +66,6 @@ public class GUI extends JFrame {
 	// when winning the game.
 	public boolean isGameOver;
 
-	JMenuItem saveCheckpointItem;
-	JMenuItem loadCheckpointItem;
-
 	public GUI() {
 		this(GuiConstants.TITLE);
 	}
@@ -137,14 +134,22 @@ public class GUI extends JFrame {
 
 		super.setIconImage(icon);
 
+		addMenus();
+
+		super.setVisible(true);
+	}
+
+	private void addMenus() {
 		JMenuBar menuBar = new JMenuBar();
 
 		JMenu fileMenu = new JMenu("File");
 		JMenuItem newGameItem = new JMenuItem("New Game");
 		JMenuItem exportToGifItem = new JMenuItem("Export to .gif");
 		JMenuItem settingsItem = new JMenuItem("Settings");
-		saveCheckpointItem = new JMenuItem("Save Checkpoint");
-		loadCheckpointItem = new JMenuItem("Load Checkpoint");
+		JMenuItem saveCheckpointItem = new JMenuItem("Save Checkpoint");
+		JMenuItem loadCheckpointItem = new JMenuItem("Load Checkpoint");
+		JMenuItem resetPuzzleItem = new JMenuItem("Reset puzzle");
+		JMenuItem showSolutionItem = new JMenuItem("Show solution");
 		JMenuItem exitItem = new JMenuItem("Exit");
 
 		JMenu helpMenu = new JMenu("Help");
@@ -163,13 +168,11 @@ public class GUI extends JFrame {
 		});
 
 		saveCheckpointItem.addActionListener(e -> {
-			if (!SudokuUtils.checkForWin(sudokuMatrix)) {
-				System.out.println("Game saved!");
-				savedSudokuSolution = Utilities.copy2dArray(sudokuSolution);
-				savedSudokuPuzzle = Utilities.copy2dArray(sudokuPuzzle);
-				savedSudokuMatrix = Utilities.copy2dArray(sudokuMatrix);
-				loadCheckpointItem.setEnabled(true);
-			}
+			System.out.println("Game saved!");
+			savedSudokuSolution = Utilities.copy2dArray(sudokuSolution);
+			savedSudokuPuzzle = Utilities.copy2dArray(sudokuPuzzle);
+			savedSudokuMatrix = Utilities.copy2dArray(sudokuMatrix);
+			loadCheckpointItem.setEnabled(true);
 		});
 
 		loadCheckpointItem.addActionListener(e -> {
@@ -190,6 +193,16 @@ public class GUI extends JFrame {
 					timer.restart();
 				}
 			}
+		});
+
+		resetPuzzleItem.addActionListener(e -> {
+			sudokuMatrix = Utilities.copy2dArray(sudokuPuzzle);
+			redrawSquares();
+		});
+
+		showSolutionItem.addActionListener(e -> {
+			sudokuMatrix = Utilities.copy2dArray(sudokuSolution);
+			redrawSquares();
 		});
 
 		exitItem.addActionListener(e -> System.exit(0));
@@ -229,6 +242,8 @@ public class GUI extends JFrame {
 		fileMenu.add(settingsItem);
 		fileMenu.add(saveCheckpointItem);
 		fileMenu.add(loadCheckpointItem);
+		fileMenu.add(resetPuzzleItem);
+		fileMenu.add(showSolutionItem);
 		fileMenu.add(exitItem);
 
 		helpMenu.add(howToPlayItem);
@@ -238,8 +253,6 @@ public class GUI extends JFrame {
 		menuBar.add(helpMenu);
 
 		super.setJMenuBar(menuBar);
-
-		super.setVisible(true);
 	}
 
 	private void setRemainingSecondsMessage() {
@@ -463,10 +476,6 @@ public class GUI extends JFrame {
 
 		redrawSquares();
 
-		if (saveCheckpointItem != null) {
-			saveCheckpointItem.setEnabled(true);
-		}
-
 		elapsedSeconds = 0;
 		if (timer == null) {
 			initializeTimer();
@@ -488,9 +497,6 @@ public class GUI extends JFrame {
 		if (dialogResult == JOptionPane.YES_OPTION) {
 			startNewGame();
 		} else {
-			if (saveCheckpointItem != null) {
-				saveCheckpointItem.setEnabled(false);
-			}
 			buttonsEnabled = false;
 		}
 	}
