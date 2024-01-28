@@ -368,7 +368,6 @@ public class GUI extends JFrame {
 		guiPanel.add(sudokuPanel, BorderLayout.CENTER);
 	}
 
-
 	public void initializeSudokuButtons() {
 		sudokuButtons = new JButton[NUM_ROWS_AND_COLUMNS][NUM_ROWS_AND_COLUMNS];
 
@@ -484,7 +483,6 @@ public class GUI extends JFrame {
 		}
 		setRemainingSecondsMessage();
 	}
-
 
 	public void gameOver(String message, String title) {
 		isGameOver = true;

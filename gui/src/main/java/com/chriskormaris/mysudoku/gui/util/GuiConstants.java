@@ -37,7 +37,7 @@ public class GuiConstants {
 	public static final String NINE_IMG = "number_9.png";
 
 	public static final String RULES = "<html>Click on an empty square and input a number 1-9.<br>" +
-			"'Press \"delete\" to empty a square.<br>" +
+			"Press \"delete\" to empty a square.<br>" +
 			"Black are the given puzzle numbers.<br>" +
 			"<font color=\"red\">Red</font> are the wrong numbers.<br>" +
 			"<font color=\"green\">Green</font> are the correct numbers.<br>" +
