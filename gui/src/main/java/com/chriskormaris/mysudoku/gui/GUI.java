@@ -513,7 +513,7 @@ public class GUI extends JFrame {
 	}
 
 	private String getNumberImagePath(int value, String color) {
-		String imagePath = GuiConstants.NUMBERS_PATH + color + "/";
+		String imagePath = GuiConstants.NUMBERS_PATH + color.toLowerCase() + "/";
 		switch (value) {
 			case 1:
 				imagePath += GuiConstants.ONE_IMG;
