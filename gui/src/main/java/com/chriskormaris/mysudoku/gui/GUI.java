@@ -380,14 +380,7 @@ public class GUI extends JFrame {
 
 				int number = sudokuMatrix[i][j];
 				if (number == 0) {
-					// Our squares will be 64x64 px in size, so we'll
-					// "fill this in" using a transparent icon...
-					ImageIcon icon = new ImageIcon(new BufferedImage(
-							GuiConstants.SQUARE_PIXEL_SIZE,
-							GuiConstants.SQUARE_PIXEL_SIZE,
-							BufferedImage.TYPE_INT_ARGB
-					));
-					button.setIcon(icon);
+					button.setIcon(null);
 				} else {
 					String numberImagePath = getNumberImagePath(number, "black");
 					drawImageOnButton(button, numberImagePath);
@@ -556,14 +549,7 @@ public class GUI extends JFrame {
 
 				int number = sudokuMatrix[i][j];
 				if (number == 0) {
-					// Our squares will be 64x64 px in size, so we'll
-					// "fill this in" using a transparent icon...
-					ImageIcon icon = new ImageIcon(new BufferedImage(
-							GuiConstants.SQUARE_PIXEL_SIZE,
-							GuiConstants.SQUARE_PIXEL_SIZE,
-							BufferedImage.TYPE_INT_ARGB
-					));
-					button.setIcon(icon);
+					button.setIcon(null);
 				} else {
 					if (sudokuPuzzle[i][j] == 0) {
 						RowCol rowCol = new RowCol(i, j);
