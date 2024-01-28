@@ -4,7 +4,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -21,7 +20,14 @@ public class Utilities {
 	}
 
 	public static boolean contains(int[][] array, int num) {
-		return Arrays.stream(array).anyMatch(x -> Arrays.stream(x).anyMatch(y -> y == num));
+		for (int[] row : array) {
+			for (int value : row) {
+				if (value == num) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	public static double findEuclideanDistance(RowCol rowCol1, RowCol rowCol2) {
