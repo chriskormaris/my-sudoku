@@ -62,10 +62,6 @@ public class GUI extends JFrame {
 	boolean timeUp = false;
 	int elapsedSeconds;
 
-	// This variable is used to fix a bug about popping up the gameOver window twice,
-	// when winning the game.
-	public boolean isGameOver;
-
 	public GUI() {
 		this(GuiConstants.TITLE);
 	}
@@ -459,8 +455,6 @@ public class GUI extends JFrame {
 
 	// Restores all the default values.
 	public void restoreDefaultValues() {
-		isGameOver = false;
-
 		sudokuSolution = SudokuUtils.createRandomSudokuSolution();
 		// SudokuUtils.writeSudokuMatrixToFile(sudokuSolution);
 		sudokuPuzzle = SudokuUtils.createSudokuPuzzle(sudokuSolution, gameParameters.getEmptySquares());
@@ -478,7 +472,6 @@ public class GUI extends JFrame {
 	}
 
 	public void gameOver(String message, String title) {
-		isGameOver = true;
 		if (timer != null) {
 			timer.stop();
 		}

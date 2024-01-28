@@ -44,23 +44,22 @@ public class InputButtonsFrame extends JFrame {
 		public void keyPressed(KeyEvent e) {
 			int row = rowCol.getRow();
 			int column = rowCol.getColumn();
-			if (!gui.isGameOver) {
-				String keyText = KeyEvent.getKeyText(e.getKeyCode());
 
-				for (int i = 1; i <= NUM_ROWS_AND_COLUMNS; i++) {
-					if (keyText.equals(String.valueOf(i))) {
-						changeNumber(row, column, i);
+			String keyText = KeyEvent.getKeyText(e.getKeyCode());
 
-						if (SudokuUtils.checkForWin(gui.sudokuMatrix)) {
-							gui.gameOver(GuiConstants.WIN_MESSAGE, "You Win");
-						}
+			for (int i = 1; i <= NUM_ROWS_AND_COLUMNS; i++) {
+				if (keyText.equals(String.valueOf(i))) {
+					changeNumber(row, column, i);
 
-						break;
+					if (SudokuUtils.checkForWin(gui.sudokuMatrix)) {
+						gui.gameOver(GuiConstants.WIN_MESSAGE, "You Win");
 					}
+
+					break;
 				}
-				if (e.getKeyCode() == KeyEvent.VK_DELETE) {
-					changeNumber(row, column, 0);
-				}
+			}
+			if (e.getKeyCode() == KeyEvent.VK_DELETE) {
+				changeNumber(row, column, 0);
 			}
 		}
 
@@ -154,10 +153,6 @@ public class InputButtonsFrame extends JFrame {
 		super.addKeyListener(gameKeyListener);
 		super.setFocusable(true);
 		super.requestFocusInWindow();
-
-		if (gui.isGameOver) {
-			dispose();
-		}
 	}
 
 	private class EventHandler implements ActionListener {
