@@ -144,8 +144,8 @@ public class GUI extends JFrame {
 		JMenuItem settingsItem = new JMenuItem("Settings");
 		JMenuItem saveCheckpointItem = new JMenuItem("Save Checkpoint");
 		JMenuItem loadCheckpointItem = new JMenuItem("Load Checkpoint");
-		JMenuItem resetPuzzleItem = new JMenuItem("Reset puzzle");
-		JMenuItem showSolutionItem = new JMenuItem("Show solution");
+		JMenuItem resetPuzzleItem = new JMenuItem("Reset Puzzle");
+		JMenuItem showSolutionItem = new JMenuItem("Show Solution");
 		JMenuItem exitItem = new JMenuItem("Exit");
 
 		JMenu helpMenu = new JMenu("Help");
