@@ -10,7 +10,7 @@ public class GuiConstants {
 
 	public static final String TITLE = "My Sudoku Game";
 
-	public static final String VERSION = "1.0.0";
+	public static final String VERSION = "1.0.1";
 
 	public static final int SQUARE_PIXEL_SIZE = 64;
 
@@ -36,11 +36,16 @@ public class GuiConstants {
 	public static final String EIGHT_IMG = "number_8.png";
 	public static final String NINE_IMG = "number_9.png";
 
-	public static final String RULES = "<html>Click on an empty square and input a number 1-9.<br>" +
+	public static final String RULES = "<html>The rules for sudoku are simple.<br>" +
+			"A 9x9 square must be filled in with numbers from 1-9<br>" +
+			"with no repeated numbers in each line, horizontally or vertically.<br>" +
+			"To challenge you more, there are 3x3 squares marked out in the grid,<br>" +
+			"and each of these squares can't have any repeat numbers either.<br><br>" +
+			"Click on an empty square and input a number from 1-9.<br>" +
 			"Press \"delete\" to empty a square.<br>" +
 			"Black are the given puzzle numbers.<br>" +
-			"<font color=\"red\">Red</font> are the wrong numbers.<br>" +
-			"<font color=\"green\">Green</font> are the correct numbers.<br>" +
+			"<font color=\"red\">Red</font> are the potentially wrong numbers.<br>" +
+			"<font color=\"green\">Green</font> are the definitely correct numbers.<br>" +
 			"<font color=\"blue\">Blue</font> are the potentially correct numbers.<br></html>";
 
 }
