@@ -253,7 +253,7 @@ public class GUI extends JFrame {
 
 	private void setRemainingSecondsMessage() {
 		if (gameParameters.isEnableTimeLimit()) {
-			int remainingSeconds = gameParameters.getGameOverSeconds() - elapsedSeconds;
+			int remainingSeconds = gameParameters.getTimeLimitSeconds() - elapsedSeconds;
 			remainingSecondsLabel.setText("Elapsed seconds: " + elapsedSeconds + ", Remaining seconds: " + remainingSeconds);
 		}
 	}
@@ -317,7 +317,7 @@ public class GUI extends JFrame {
 	private void initializeTimer() {
 		timer = new Timer(1000, e -> {
 			if (!SudokuUtils.checkForWin(sudokuMatrix)) {
-				if (gameParameters.getGameOverSeconds() - elapsedSeconds == 0 && gameParameters.isEnableTimeLimit()) {
+				if (gameParameters.getTimeLimitSeconds() - elapsedSeconds == 0 && gameParameters.isEnableTimeLimit()) {
 					timeUp = true;
 					gameOver(GuiConstants.OUT_OF_TIME_MESSAGE, "Out of Time");
 				}
@@ -347,7 +347,7 @@ public class GUI extends JFrame {
 		guiPanel.add(southTools, BorderLayout.SOUTH);
 		remainingSecondsLabel = new JLabel();
 		if (gameParameters.isEnableTimeLimit()) {
-			remainingSecondsLabel.setText("Elapsed seconds: 0, Remaining seconds: " + gameParameters.getGameOverSeconds());
+			remainingSecondsLabel.setText("Elapsed seconds: 0, Remaining seconds: " + gameParameters.getTimeLimitSeconds());
 		} else {
 			remainingSecondsLabel.setText("");
 		}

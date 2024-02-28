@@ -3,7 +3,6 @@ package com.chriskormaris.mysudoku.gui.frame;
 
 import com.chriskormaris.mysudoku.gui.enumeration.GuiStyle;
 import com.chriskormaris.mysudoku.gui.util.GameParameters;
-import com.chriskormaris.mysudoku.gui.util.GuiConstants;
 
 import javax.swing.*;
 import java.awt.*;
@@ -24,8 +23,8 @@ public class SettingsFrame extends JFrame {
 
 	private final SpinnerModel emptySquaresSpinnerModel = new SpinnerNumberModel(40, 1, 70, 1);
 	private final JSpinner emptySquaresSpinner = new JSpinner(emptySquaresSpinnerModel);
-	private final SpinnerModel gameOverSecondsSpinnerModel = new SpinnerNumberModel(100, 1, 1200, 1);
-	private final JSpinner gameOverSecondsSpinner = new JSpinner(gameOverSecondsSpinnerModel);
+	private final SpinnerModel timeLimitSecondsSpinnerModel = new SpinnerNumberModel(100, 1, 1200, 1);
+	private final JSpinner timeLimitsSecondsSpinner = new JSpinner(timeLimitSecondsSpinnerModel);
 
 	private final Component parentComponent;
 	private final GameParameters newGameParameters;
@@ -51,7 +50,7 @@ public class SettingsFrame extends JFrame {
 		boolean enableSounds = newGameParameters.isEnableSounds();
 		int emptySquares = newGameParameters.getEmptySquares();
 		boolean enableTimeLimit = newGameParameters.isEnableTimeLimit();
-		int gameOverSeconds = newGameParameters.getGameOverSeconds();
+		int timeLimitSeconds = newGameParameters.getTimeLimitSeconds();
 		/*----------*/
 
 		List<JLabel> labels = new ArrayList<>();
@@ -61,8 +60,8 @@ public class SettingsFrame extends JFrame {
 		JLabel guiStyleLabel = new JLabel("GUI style");
 		JLabel enableSoundsLabel = new JLabel("Sounds");
 		JLabel emptySquaresLabel = new JLabel("Empty squares");
-		JLabel enableTimeLimitLabel = new JLabel("Countdown Timer");
-		JLabel gameOverSecondsLabel = new JLabel("Game Over seconds");
+		JLabel enableTimeLimitLabel = new JLabel("Time limit");
+		JLabel timeLimitSecondsLabel = new JLabel("Time limit seconds");
 		/*----------*/
 
 		/* Add labels. */
@@ -70,7 +69,7 @@ public class SettingsFrame extends JFrame {
 		labels.add(enableSoundsLabel);
 		labels.add(emptySquaresLabel);
 		labels.add(enableTimeLimitLabel);
-		labels.add(gameOverSecondsLabel);
+		labels.add(timeLimitSecondsLabel);
 		/*----------*/
 
 		/* Initialize input items. */
@@ -105,7 +104,7 @@ public class SettingsFrame extends JFrame {
 		/*----------*/
 
 		/*----------*/
-		gameOverSecondsSpinnerModel.setValue(gameOverSeconds);
+		timeLimitSecondsSpinnerModel.setValue(timeLimitSeconds);
 		/*----------*/
 
 		/* Add input items. */
@@ -113,7 +112,7 @@ public class SettingsFrame extends JFrame {
 		components.add(enableSoundsCheckBox);
 		components.add(emptySquaresSpinner);
 		components.add(enableTimeLimitCheckBox);
-		components.add(gameOverSecondsSpinner);
+		components.add(timeLimitsSecondsSpinner);
 		/*----------*/
 
 		/* Set bounds for labels. */
@@ -172,7 +171,7 @@ public class SettingsFrame extends JFrame {
 					boolean enableSounds = enableSoundsCheckBox.isSelected();
 					int emptySquares = (int) emptySquaresSpinner.getValue();
 					boolean enableTimeLimit = enableTimeLimitCheckBox.isSelected();
-					int gameOverSeconds = (int) gameOverSecondsSpinner.getValue();
+					int timeLimitSeconds = (int) timeLimitsSecondsSpinner.getValue();
 
 					// Change game parameters based on the settings.
 					newGameParameters.setGuiStyle(guiStyle);
@@ -180,7 +179,7 @@ public class SettingsFrame extends JFrame {
 					// newGameParameters.setSquareColor(squareColor);
 					newGameParameters.setEmptySquares(emptySquares);
 					newGameParameters.setEnableTimeLimit(enableTimeLimit);
-					newGameParameters.setGameOverSeconds(gameOverSeconds);
+					newGameParameters.setTimeLimitSeconds(timeLimitSeconds);
 
 					JOptionPane.showMessageDialog(
 							parentComponent,

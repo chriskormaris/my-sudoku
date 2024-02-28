@@ -10,14 +10,14 @@ public class GuiConstants {
 
 	public static final String TITLE = "My Sudoku Game";
 
-	public static final String VERSION = "1.0.1";
+	public static final String VERSION = "1.0.2";
 
 	public static final int SQUARE_PIXEL_SIZE = 64;
 
 	public static final Color CYAN_COLOR = new Color(178, 255, 255);
 
 	public static final int DEFAULT_EMPTY_SQUARES = 40;
-	public static final int DEFAULT_GAME_OVER_SECONDS = 600;
+	public static final int DEFAULT_TIME_LIMIT_SECONDS = 600;
 
 	public static final String WIN_MESSAGE = "Congratulations! You win! Start a new game?";
 	public static final String OUT_OF_TIME_MESSAGE = "You lose! You are out of time! Start a new game?";

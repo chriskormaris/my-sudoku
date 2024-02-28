@@ -18,7 +18,7 @@ public class GameParameters {
 
 	private boolean enableTimeLimit;
 
-	private int gameOverSeconds;
+	private int timeLimitSeconds;
 
 	// Default constructor
 	public GameParameters() {
@@ -32,7 +32,7 @@ public class GameParameters {
 
 		this.enableTimeLimit = false;
 
-		this.gameOverSeconds = GuiConstants.DEFAULT_GAME_OVER_SECONDS;
+		this.timeLimitSeconds = GuiConstants.DEFAULT_TIME_LIMIT_SECONDS;
 	}
 
 	// Copy constructor
@@ -41,7 +41,7 @@ public class GameParameters {
 		this.enableSounds = otherGameParameters.enableSounds;
 		this.emptySquares = otherGameParameters.emptySquares;
 		this.enableTimeLimit = otherGameParameters.enableTimeLimit;
-		this.gameOverSeconds = otherGameParameters.gameOverSeconds;
+		this.timeLimitSeconds = otherGameParameters.timeLimitSeconds;
 	}
 
 }
