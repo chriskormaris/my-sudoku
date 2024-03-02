@@ -17,6 +17,7 @@ public class GuiConstants {
 	public static final Color CYAN_COLOR = new Color(178, 255, 255);
 
 	public static final int DEFAULT_EMPTY_SQUARES = 40;
+
 	public static final int DEFAULT_TIME_LIMIT_SECONDS = 600;
 
 	public static final String WIN_MESSAGE = "Congratulations! You win! Start a new game?";
