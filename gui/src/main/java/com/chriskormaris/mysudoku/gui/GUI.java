@@ -94,15 +94,6 @@ public class GUI extends JFrame {
 		// gui.setBorder(new EmptyBorder(0, 0, 0, 0));
 		guiPanel.setLayout(new BoxLayout(guiPanel, BoxLayout.Y_AXIS));
 
-		if (gameParameters.isEnableTimeLimit()) {
-			initializeTimer();
-		} else {
-			if (timer != null) {
-				elapsedSeconds = 0;
-				timer.stop();
-			}
-		}
-
 		super.add(guiPanel);
 		super.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		super.setLocationByPlatform(true);
@@ -315,17 +306,23 @@ public class GUI extends JFrame {
 	}
 
 	private void initializeTimer() {
-		timer = new Timer(1000, e -> {
-			if (!SudokuUtils.checkForWin(sudokuMatrix)) {
-				if (gameParameters.getTimeLimitSeconds() - elapsedSeconds == 0 && gameParameters.isEnableTimeLimit()) {
-					timeUp = true;
-					gameOver(GuiConstants.OUT_OF_TIME_MESSAGE, "Out of Time");
+		if (timer == null) {
+			timer = new Timer(1000, e -> {
+				if (!SudokuUtils.checkForWin(sudokuMatrix)) {
+					if (gameParameters.getTimeLimitSeconds() - elapsedSeconds == 0 && gameParameters.isEnableTimeLimit()) {
+						timeUp = true;
+						timer.stop();
+						gameOver(GuiConstants.OUT_OF_TIME_MESSAGE, "Out of Time");
+					} else {
+						elapsedSeconds++;
+						setRemainingSecondsMessage();
+					}
 				}
-				setRemainingSecondsMessage();
-				elapsedSeconds++;
-			}
-		});
-		timer.start();
+			});
+			timer.start();
+		} else {
+			timer.restart();
+		}
 	}
 
 
@@ -472,10 +469,6 @@ public class GUI extends JFrame {
 	}
 
 	public void gameOver(String message, String title) {
-		if (timer != null) {
-			timer.stop();
-		}
-
 		int dialogResult = JOptionPane.showConfirmDialog(guiPanel, message, title, JOptionPane.YES_NO_OPTION);
 
 		if (dialogResult == JOptionPane.YES_OPTION) {
