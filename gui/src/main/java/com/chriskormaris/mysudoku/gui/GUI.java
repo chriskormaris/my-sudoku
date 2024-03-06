@@ -242,7 +242,7 @@ public class GUI extends JFrame {
 		super.setJMenuBar(menuBar);
 	}
 
-	private void setRemainingSecondsMessage() {
+	private void setRemainingSecondsText() {
 		if (gameParameters.isEnableTimeLimit()) {
 			int remainingSeconds = gameParameters.getTimeLimitSeconds() - elapsedSeconds;
 			remainingSecondsLabel.setText("Elapsed seconds: " + elapsedSeconds + ", Remaining seconds: " + remainingSeconds);
@@ -315,7 +315,7 @@ public class GUI extends JFrame {
 						gameOver(GuiConstants.OUT_OF_TIME_MESSAGE, "Out of Time");
 					} else {
 						elapsedSeconds++;
-						setRemainingSecondsMessage();
+						setRemainingSecondsText();
 					}
 				}
 			});
@@ -465,7 +465,7 @@ public class GUI extends JFrame {
 		} else {
 			timer.restart();
 		}
-		setRemainingSecondsMessage();
+		setRemainingSecondsText();
 	}
 
 	public void gameOver(String message, String title) {
