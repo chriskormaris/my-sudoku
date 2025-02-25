@@ -191,10 +191,8 @@ public class SudokuUtils {
 
 	public static int[][] createSudokuPuzzle(int[][] sudokuSolution, int n) {
 		int[][] sudokuPuzzle = Utilities.copy2dArray(sudokuSolution);
-		List<Integer> randomPermutation = Utilities.getRandomPermutation(
-				0,
-				NUM_ROWS_AND_COLUMNS * NUM_ROWS_AND_COLUMNS
-		);
+		List<Integer> randomPermutation = Utilities
+				.getRandomPermutation(0, NUM_ROWS_AND_COLUMNS * NUM_ROWS_AND_COLUMNS);
 		for (int i = 0; i < n; i++) {
 			int index = randomPermutation.get(i);
 			RowCol rowCol = Utilities.getRowColByIndex(index, NUM_ROWS_AND_COLUMNS);
@@ -206,19 +204,18 @@ public class SudokuUtils {
 	}
 
 	public static boolean checkForWin(int[][] sudokuMatrix) {
-		boolean win = false;
-		if (!Utilities.contains(sudokuMatrix, 0)) {
-			win = true;
-			for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
-				for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
-					Set<Integer> numbersToAvoid = findNumbersToAvoid(sudokuMatrix, new RowCol(i, j));
-					if (numbersToAvoid.size() == NUM_ROWS_AND_COLUMNS) {
-						return false;
-					}
+		if (Utilities.contains(sudokuMatrix, 0)) {
+			return false;
+		}
+		for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
+			for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
+				Set<Integer> numbersToAvoid = findNumbersToAvoid(sudokuMatrix, new RowCol(i, j));
+				if (numbersToAvoid.size() == NUM_ROWS_AND_COLUMNS) {
+					return false;
 				}
 			}
 		}
-		return win;
+		return true;
 	}
 
 	public static void writeSudokuMatrixToFile(int[][] sudokuMatrix) {
