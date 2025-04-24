@@ -11,24 +11,23 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static com.chriskormaris.mysudoku.api.Constants.NUM_ROWS_AND_COLUMNS;
+import static com.chriskormaris.mysudoku.api.Constants.GRID_SIZE;
 
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public class SudokuUtils {
 
-
 	public static int[][] createRandomSudokuSolution() {
-		int[][] sudokuSolution = new int[NUM_ROWS_AND_COLUMNS][NUM_ROWS_AND_COLUMNS];
+		int[][] sudokuSolution = new int[GRID_SIZE][GRID_SIZE];
 
-		List<Integer> randomPermutation = Utilities.getRandomPermutation(1, NUM_ROWS_AND_COLUMNS + 1);
-		for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
+		List<Integer> randomPermutation = Utilities.getRandomPermutation(1, GRID_SIZE + 1);
+		for (int j = 0; j < GRID_SIZE; j++) {
 			sudokuSolution[0][j] = randomPermutation.get(j);
 		}
 
-		for (int i = 1; i < NUM_ROWS_AND_COLUMNS; i++) {
+		for (int i = 1; i < GRID_SIZE; i++) {
 			int j = 0;
 			int innerLoopCount = 0;  // used to avoid endless loop
-			while (j < NUM_ROWS_AND_COLUMNS) {
+			while (j < GRID_SIZE) {
 				RowCol rowCol = new RowCol(i, j);
 				Set<Integer> numbersToAvoid = findNumbersToAvoid(sudokuSolution, rowCol);
 
@@ -59,7 +58,7 @@ public class SudokuUtils {
 		for (int j = 0; j < column; j++) {
 			sameRowDigits.add(sudokuMatrix[row][j]);
 		}
-		for (int j = column + 1; j < NUM_ROWS_AND_COLUMNS; j++) {
+		for (int j = column + 1; j < GRID_SIZE; j++) {
 			sameRowDigits.add(sudokuMatrix[row][j]);
 		}
 
@@ -67,7 +66,7 @@ public class SudokuUtils {
 		for (int i = 0; i < row; i++) {
 			sameColumnDigits.add(sudokuMatrix[i][column]);
 		}
-		for (int i = row + 1; i < NUM_ROWS_AND_COLUMNS; i++) {
+		for (int i = row + 1; i < GRID_SIZE; i++) {
 			sameColumnDigits.add(sudokuMatrix[i][column]);
 		}
 
@@ -133,9 +132,9 @@ public class SudokuUtils {
 		StringBuilder output = new StringBuilder();
 		output.append("    0 1 2   3 4 5   6 7 8  ").append("\n");
 		output.append("  | - - - | - - - | - - - |").append("\n");
-		for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
+		for (int i = 0; i < GRID_SIZE; i++) {
 			output.append(i).append(" ");
-			for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
+			for (int j = 0; j < GRID_SIZE; j++) {
 				if (j % 3 == 0) {
 					output.append("| ");
 				}
@@ -153,9 +152,9 @@ public class SudokuUtils {
 		StringBuilder output = new StringBuilder();
 		output.append("    0 1 2   3 4 5   6 7 8  ").append("\n");
 		output.append("  | - - - | - - - | - - - |").append("\n");
-		for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
+		for (int i = 0; i < GRID_SIZE; i++) {
 			output.append(i).append(" ");
-			for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
+			for (int j = 0; j < GRID_SIZE; j++) {
 				int element = sudokuMatrix[i][j];
 				if (j % 3 == 0) {
 					output.append("| ");
@@ -170,7 +169,7 @@ public class SudokuUtils {
 						if (matrixNumbersToAvoid.contains(element)) {
 							output.append(BColors.BOLD).append(BColors.FAIL).append(element).append(BColors.ENDC).append(" ");
 						} else {
-							if (puzzleNumbersToAvoid.size() == NUM_ROWS_AND_COLUMNS - 1) {
+							if (puzzleNumbersToAvoid.size() == GRID_SIZE - 1) {
 								output.append(BColors.BOLD).append(BColors.OKGREEN).append(element).append(BColors.ENDC).append(" ");
 							} else {
 								output.append(BColors.BOLD).append(BColors.OKBLUE).append(element).append(BColors.ENDC).append(" ");
@@ -191,11 +190,10 @@ public class SudokuUtils {
 
 	public static int[][] createSudokuPuzzle(int[][] sudokuSolution, int n) {
 		int[][] sudokuPuzzle = Utilities.copy2dArray(sudokuSolution);
-		List<Integer> randomPermutation = Utilities
-				.getRandomPermutation(0, NUM_ROWS_AND_COLUMNS * NUM_ROWS_AND_COLUMNS);
+		List<Integer> randomPermutation = Utilities.getRandomPermutation(0, GRID_SIZE * GRID_SIZE);
 		for (int i = 0; i < n; i++) {
 			int index = randomPermutation.get(i);
-			RowCol rowCol = Utilities.getRowColByIndex(index, NUM_ROWS_AND_COLUMNS);
+			RowCol rowCol = Utilities.getRowColByIndex(index, GRID_SIZE);
 			int row = rowCol.getRow();
 			int column = rowCol.getColumn();
 			sudokuPuzzle[row][column] = 0;
@@ -207,10 +205,10 @@ public class SudokuUtils {
 		if (Utilities.contains(sudokuMatrix, 0)) {
 			return false;
 		}
-		for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
-			for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
+		for (int i = 0; i < GRID_SIZE; i++) {
+			for (int j = 0; j < GRID_SIZE; j++) {
 				Set<Integer> numbersToAvoid = findNumbersToAvoid(sudokuMatrix, new RowCol(i, j));
-				if (numbersToAvoid.size() == NUM_ROWS_AND_COLUMNS) {
+				if (numbersToAvoid.size() == GRID_SIZE) {
 					return false;
 				}
 			}

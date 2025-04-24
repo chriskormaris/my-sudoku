@@ -2,6 +2,7 @@ package com.chriskormaris.mysudoku.gui;
 
 
 import com.chriskormaris.mysudoku.api.RowCol;
+import com.chriskormaris.mysudoku.api.SudokuSolver;
 import com.chriskormaris.mysudoku.api.SudokuUtils;
 import com.chriskormaris.mysudoku.api.Utilities;
 import com.chriskormaris.mysudoku.gui.enumeration.GuiStyle;
@@ -23,7 +24,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Set;
 
-import static com.chriskormaris.mysudoku.api.Constants.NUM_ROWS_AND_COLUMNS;
+import static com.chriskormaris.mysudoku.api.Constants.GRID_SIZE;
 
 
 public class GUI extends JFrame {
@@ -81,9 +82,9 @@ public class GUI extends JFrame {
 		northTools = new JToolBar();
 		southTools = new JToolBar();
 
-		sudokuSolution = new int[NUM_ROWS_AND_COLUMNS][NUM_ROWS_AND_COLUMNS];
-		sudokuPuzzle = new int[NUM_ROWS_AND_COLUMNS][NUM_ROWS_AND_COLUMNS];
-		sudokuMatrix = new int[NUM_ROWS_AND_COLUMNS][NUM_ROWS_AND_COLUMNS];
+		sudokuSolution = new int[GRID_SIZE][GRID_SIZE];
+		sudokuPuzzle = new int[GRID_SIZE][GRID_SIZE];
+		sudokuMatrix = new int[GRID_SIZE][GRID_SIZE];
 
 		// Change JDialog style.
 		// JDialog.setDefaultLookAndFeelDecorated(true);
@@ -137,6 +138,7 @@ public class GUI extends JFrame {
 		JMenuItem loadCheckpointItem = new JMenuItem("Load Checkpoint");
 		JMenuItem resetPuzzleItem = new JMenuItem("Reset Puzzle");
 		JMenuItem showSolutionItem = new JMenuItem("Show Solution");
+		JMenuItem randomSolverItem = new JMenuItem("Random Solver");
 		JMenuItem exitItem = new JMenuItem("Exit");
 
 		JMenu helpMenu = new JMenu("Help");
@@ -192,6 +194,14 @@ public class GUI extends JFrame {
 			redrawSquares();
 		});
 
+		randomSolverItem.addActionListener(e -> {
+			int[][] solvedSudokuMatrix = Utilities.copy2dArray(sudokuMatrix);
+			if (SudokuSolver.solveSudokuMatrix(solvedSudokuMatrix)) {
+				sudokuMatrix = solvedSudokuMatrix;
+				redrawSquares();
+			}
+		});
+
 		exitItem.addActionListener(e -> System.exit(0));
 
 		howToPlayItem.addActionListener(e -> JOptionPane.showMessageDialog(
@@ -231,6 +241,7 @@ public class GUI extends JFrame {
 		fileMenu.add(loadCheckpointItem);
 		fileMenu.add(resetPuzzleItem);
 		fileMenu.add(showSolutionItem);
+		fileMenu.add(randomSolverItem);
 		fileMenu.add(exitItem);
 
 		helpMenu.add(howToPlayItem);
@@ -355,19 +366,19 @@ public class GUI extends JFrame {
 		if (sudokuPanel != null) {
 			guiPanel.remove(sudokuPanel);
 		}
-		sudokuPanel = new JPanel(new GridLayout(NUM_ROWS_AND_COLUMNS, NUM_ROWS_AND_COLUMNS));
+		sudokuPanel = new JPanel(new GridLayout(GRID_SIZE, GRID_SIZE));
 		sudokuPanel.setBorder(new LineBorder(Color.BLACK));
 		sudokuPanel.setPreferredSize(new Dimension(width, height - 100));
 		guiPanel.add(sudokuPanel, BorderLayout.CENTER);
 	}
 
 	public void initializeSudokuButtons() {
-		sudokuButtons = new JButton[NUM_ROWS_AND_COLUMNS][NUM_ROWS_AND_COLUMNS];
+		sudokuButtons = new JButton[GRID_SIZE][GRID_SIZE];
 
 		// Create the Minesweeper board square buttons.
 		Insets buttonMargin = new Insets(0, 0, 0, 0);
-		for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
-			for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
+		for (int i = 0; i < GRID_SIZE; i++) {
+			for (int j = 0; j < GRID_SIZE; j++) {
 				JButton button = new JButton();
 				button.setMargin(buttonMargin);
 
@@ -419,8 +430,8 @@ public class GUI extends JFrame {
 
 		buttonsEnabled = true;
 
-		for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
-			for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
+		for (int i = 0; i < GRID_SIZE; i++) {
+			for (int j = 0; j < GRID_SIZE; j++) {
 				sudokuPanel.add(sudokuButtons[i][j]);
 			}
 		}
@@ -529,8 +540,8 @@ public class GUI extends JFrame {
 	}
 
 	public void redrawSquares() {
-		for (int i = 0; i < NUM_ROWS_AND_COLUMNS; i++) {
-			for (int j = 0; j < NUM_ROWS_AND_COLUMNS; j++) {
+		for (int i = 0; i < GRID_SIZE; i++) {
+			for (int j = 0; j < GRID_SIZE; j++) {
 				JButton button = sudokuButtons[i][j];
 
 				int number = sudokuMatrix[i][j];
@@ -545,7 +556,7 @@ public class GUI extends JFrame {
 							String numberImagePath = getNumberImagePath(number, "red");
 							drawImageOnButton(button, numberImagePath);
 						} else {
-							if (puzzleNumbersToAvoid.size() == NUM_ROWS_AND_COLUMNS - 1) {
+							if (puzzleNumbersToAvoid.size() == GRID_SIZE - 1) {
 								String numberImagePath = getNumberImagePath(number, "green");
 								drawImageOnButton(button, numberImagePath);
 								if (button.getActionListeners().length == 1) {

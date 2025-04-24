@@ -5,7 +5,7 @@ import com.chriskormaris.mysudoku.api.Utilities;
 
 import java.util.Scanner;
 
-import static com.chriskormaris.mysudoku.api.Constants.NUM_ROWS_AND_COLUMNS;
+import static com.chriskormaris.mysudoku.api.Constants.GRID_SIZE;
 
 public class SudokuConsole {
 
@@ -26,7 +26,7 @@ public class SudokuConsole {
 			String rowText = "Give row (0-8): ";
 			System.out.print(rowText);
 			int row = in.nextInt();
-			while (row < 0 || row > NUM_ROWS_AND_COLUMNS - 1) {
+			while (row < 0 || row > GRID_SIZE - 1) {
 				System.out.print(rowText);
 				row = in.nextInt();
 			}
@@ -34,7 +34,7 @@ public class SudokuConsole {
 			String columnText = "Give column (0-8): ";
 			System.out.print(columnText);
 			int column = in.nextInt();
-			while (column < 0 || column > NUM_ROWS_AND_COLUMNS - 1) {
+			while (column < 0 || column > GRID_SIZE - 1) {
 				System.out.print(columnText);
 				column = in.nextInt();
 			}
@@ -42,7 +42,7 @@ public class SudokuConsole {
 			String numText = "Give number (1-9): ";
 			System.out.print(numText);
 			int num = in.nextInt();
-			while (num < 1 || num > NUM_ROWS_AND_COLUMNS) {
+			while (num < 1 || num > GRID_SIZE) {
 				System.out.print(numText);
 				num = in.nextInt();
 			}
