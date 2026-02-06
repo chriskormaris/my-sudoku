@@ -108,7 +108,8 @@ public class GUI extends JFrame {
 		// Ensures the minimum size is enforced.
 		super.setMinimumSize(super.getSize());
 
-		super.setLocation((int) (screenSize.getWidth() - super.getWidth()) / 2, 5);
+		super.setLocationRelativeTo(null);
+		// super.setLocation((int) (screenSize.getWidth() - super.getWidth()) / 2, 5);
 
 		super.setResizable(false);
 
@@ -441,9 +442,6 @@ public class GUI extends JFrame {
 		System.out.println("Starting new game!");
 
 		gameParameters = new GameParameters(newGameParameters);
-
-		super.setSize(new Dimension(width, height));
-		super.setLocation((int) (screenSize.getWidth() - super.getWidth()) / 2, 5);
 
 		/* This is not necessarily needed! */
 		sudokuPanel.removeAll();
