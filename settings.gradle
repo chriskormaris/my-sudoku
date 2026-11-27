@@ -1,6 +1,5 @@
-rootProject.name = 'MySudoku'
+rootProject.name = 'my-sudoku'
 
 include 'api'
 include 'console'
 include 'gui'
-
